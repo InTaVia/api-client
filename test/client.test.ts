@@ -19,7 +19,12 @@ test("encodes ids in pathnames", () => {
 });
 
 test("adds search params, and omits undefined values", () => {
-	const url = searchEntities.url({ q: "dürer", page: 2, kind: ["person", "place"], gender: undefined });
+	const url = searchEntities.url({
+		q: "dürer",
+		page: 2,
+		kind: ["person", "place"],
+		gender: undefined,
+	});
 	assert.equal(url.pathname, "/v2/api/entities/search");
 	assert.equal(url.searchParams.get("q"), "dürer");
 	assert.equal(url.searchParams.get("page"), "2");

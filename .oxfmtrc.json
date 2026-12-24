@@ -5,15 +5,10 @@
 	"useTabs": true,
 	"sortPackageJson": false,
 	"sortImports": true,
-	"ignorePatterns": [
-		"CHANGELOG.md",
-		"pnpm-lock.yaml"
-	],
+	"ignorePatterns": ["CHANGELOG.md", "pnpm-lock.yaml"],
 	"overrides": [
 		{
-			"files": [
-				".changeset/*.md"
-			],
+			"files": [".changeset/*.md"],
 			"options": {
 				"proseWrap": "never"
 			}

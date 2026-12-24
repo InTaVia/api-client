@@ -1,4 +1,3 @@
-
 import type { RequestOptions } from "@stefanprobst/request";
 import { request } from "@stefanprobst/request";
 
