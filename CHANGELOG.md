@@ -1,5 +1,11 @@
 # @intavia/api-client
 
+## 0.2.0
+
+### Minor Changes
+
+- [#44](https://github.com/InTaVia/api-client/pull/44) [`b6dd81b`](https://github.com/InTaVia/api-client/commit/b6dd81b05f9f7fd660ff7ef6cdd900900e0e64a7) Thanks [@stefanprobst](https://github.com/stefanprobst)! - Update `zod` to version 4, which fixes known vulnerabilities. Validation schemas now remove whitespace around urls, and reject infinite numbers. The package is now published as ES module only, and requires Node.js 22 or later.
+
 ## 0.1.27
 
 ### Patch Changes
