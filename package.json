@@ -2,95 +2,56 @@
 	"name": "@intavia/api-client",
 	"version": "0.1.27",
 	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/InTaVia/api-client.git"
+	},
 	"type": "module",
-	"main": "./dist/index.cjs",
+	"main": "./dist/index.js",
 	"types": "./dist/index.d.ts",
 	"exports": {
 		"types": "./dist/index.d.ts",
-		"default": "./dist/index.modern.js"
+		"default": "./dist/index.js"
 	},
 	"files": [
 		"dist"
 	],
 	"sideEffects": false,
 	"engines": {
-		"node": ">=18",
-		"pnpm": ">=7"
+		"node": ">=22"
 	},
-	"packageManager": "pnpm@7.18.1",
+	"packageManager": "pnpm@10.34.10",
 	"scripts": {
-		"build": "rm -rf dist && microbundle --format cjs,modern ./src/index.ts",
+		"build": "tsdown",
 		"changeset:add": "changeset add",
 		"changeset:status": "changeset status --verbose",
 		"ci:release": "pnpm run build && changeset publish",
-		"format:check": "prettier . --cache --check --ignore-path .gitignore",
-		"format:fix": "pnpm run format:check --write",
-		"lint:check": "eslint . --cache --ignore-path .gitignore",
-		"lint:fix": "pnpm run lint:check --fix",
-		"prepare": "run-s setup",
+		"format:check": "oxfmt --check",
+		"format:fix": "oxfmt",
+		"lint:check": "oxlint",
+		"lint:fix": "oxlint --fix",
+		"prepare": "lefthook install || exit 0",
 		"prepublishOnly": "pnpm run build",
-		"setup": "simple-git-hooks || exit 0",
-		"test": "uvu -r tsm test",
+		"test": "tsx --test \"./test/**/*.test.ts\"",
 		"types:check": "tsc --noEmit",
-		"validate": "run-p format:check lint:check types:check test"
+		"validate": "pnpm run format:check && pnpm run lint:check && pnpm run types:check && pnpm run test"
 	},
 	"dependencies": {
 		"@stefanprobst/assert": "^1.0.3",
 		"@stefanprobst/request": "^0.2.1",
-		"@types/geojson": "^7946.0.10",
-		"date-fns": "^2.29.3",
-		"zod": "^3.20.2"
+		"@types/geojson": "^7946.0.16",
+		"zod": "^4.6.7"
 	},
 	"devDependencies": {
-		"@changesets/changelog-github": "^0.4.8",
-		"@changesets/cli": "^2.26.0",
-		"@commitlint/cli": "^17.3.0",
-		"@stefanprobst/commitlint-config": "^1.0.3",
-		"@stefanprobst/eslint-config": "^1.0.10",
-		"@stefanprobst/eslint-config-node": "^4.0.0",
-		"@stefanprobst/prettier-config": "^3.0.0",
-		"@stefanprobst/tsconfig": "^2.2.2",
-		"@types/node": "^18.11.18",
-		"eslint": "^8.30.0",
-		"lint-staged": "^13.1.0",
-		"microbundle": "^0.15.1",
-		"npm-run-all": "^4.1.5",
-		"prettier": "^2.8.1",
-		"simple-git-hooks": "^2.8.1",
-		"tsm": "^2.3.0",
-		"typescript": "^4.9.4",
-		"uvu": "^0.5.6"
-	},
-	"commitlint": {
-		"extends": "@stefanprobst/commitlint-config"
-	},
-	"eslintConfig": {
-		"extends": [
-			"@stefanprobst/eslint-config",
-			"@stefanprobst/eslint-config-node"
-		],
-		"overrides": [
-			{
-				"files": [
-					"*.test.ts"
-				],
-				"rules": {
-					"import/no-extraneous": "off"
-				}
-			}
-		]
-	},
-	"lint-staged": {
-		"*.ts": [
-			"eslint --cache --fix",
-			"prettier --cache --write"
-		],
-		"*.!(ts)": "prettier --cache --ignore-unknown --write"
-	},
-	"prettier": "@stefanprobst/prettier-config",
-	"simple-git-hooks": {
-		"commit-msg": "pnpm exec commitlint --edit",
-		"pre-commit": "pnpm exec lint-staged",
-		"pre-push": "pnpm run validate"
+		"@changesets/changelog-github": "^2.0.1",
+		"@changesets/cli": "^3.2.0",
+		"@types/node": "^26.6.12",
+		"lefthook": "^2.3.3",
+		"oxfmt": "^0.84.0",
+		"oxlint": "^1.99.0",
+		"oxlint-tsgolint": "^7.1.2000",
+		"tsdown": "^0.23.12",
+		"tsx": "^4.23.16",
+		"typescript": "~7.1.2"
 	}
 }

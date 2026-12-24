@@ -1,0 +1,11 @@
+import { defineConfig } from "tsdown";
+
+export default defineConfig({
+	dts: true,
+	entry: ["./src/index.ts"],
+	fixedExtension: false,
+	format: ["esm"],
+	platform: "neutral",
+	sourcemap: true,
+	target: "es2021",
+});

@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-namespace */
 
 import type { RequestOptions } from "@stefanprobst/request";
 import { request } from "@stefanprobst/request";
