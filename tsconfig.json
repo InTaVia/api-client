@@ -1,10 +1,15 @@
 {
-	"extends": "@stefanprobst/tsconfig",
 	"compilerOptions": {
-		"declaration": true,
-		"noEmit": false,
-		"outDir": "dist",
-		"esModuleInterop": true,
-		"moduleResolution": "Node"
-	}
+		"target": "es2022",
+		"lib": ["es2022", "dom", "dom.iterable"],
+		"module": "preserve",
+		"moduleResolution": "bundler",
+		"types": ["node"],
+		"forceConsistentCasingInFileNames": true,
+		"noEmit": true,
+		"noUncheckedIndexedAccess": true,
+		"skipLibCheck": true,
+		"strict": true
+	},
+	"include": ["src", "test", "tsdown.config.ts"]
 }
